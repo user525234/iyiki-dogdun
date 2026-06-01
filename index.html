@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonsuz Aşkımıza... | 8 Haziran</title>
+    <!-- Tailwind CSS ve FontAwesome CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Playfair Display ve Dancing Script -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #2d122e 0%, #140517 70%, #050008 100%);
+            overflow-x: hidden;
+            color: #fff4f6;
+        }
+        .romantic-cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+        .elegant-title {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Sihirli Parlayan Cam Efekti (Glassmorphism) */
+        .glass-panel {
+            background: rgba(255, 244, 246, 0.04);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 182, 193, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(244, 63, 94, 0.1);
+        }
+
+        /* Dönen Plak Animasyonu (Müzik için) */
+        @keyframes rotateVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spinning-vinyl {
+            animation: rotateVinyl 6s linear infinite;
+        }
+
+        /* Yıldız Tozu Parçacıkları */
+        .star-dust {
+            position: absolute;
+            pointer-events: none;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px white;
+            animation: twinkle 5s infinite ease-in-out;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: translateY(0) scale(0.5); }
+            50% { opacity: 0.8; transform: translateY(-80px) scale(1.2); }
+        }
+
+        /* Hover Parlaması */
+        .glow-hover {
+            transition: all 0.4s ease;
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 25px rgba(244, 63, 94, 0.4);
+            border-color: rgba(244, 63, 94, 0.4);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="min-h-screen relative">
+
+    <!-- Arka Plan Sihirli Yıldız Konteyneri -->
+    <div id="stars-container" class="absolute inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <!-- TÜDANYA - CANIMDAN CAN İSTE (Ses seviyesi kısıktır, otomatik yüklenir) -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://archive.org/download/tudanya-canimdan-can-iste/Tudanya%20-%20Can%C4%B1mdan%20Can%20%C4%B0ste.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- 1. GİRİŞ EKRANI (ŞİFRELİ) -->
+    <div id="login-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-4">
+        <!-- Arka Plan Efekti -->
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-md"></div>
+        
+        <div class="glass-panel p-8 md:p-10 rounded-3xl max-w-md w-full text-center relative z-10 border border-pink-500/30">
+            <div class="relative w-24 h-24 mx-auto mb-6">
+                <!-- Parlayan Kalp Halkası -->
+                <div class="absolute inset-0 rounded-full bg-pink-500/20 blur-xl animate-pulse"></div>
+                <div class="w-24 h-24 bg-gradient-to-tr from-pink-500 to-purple-600 rounded-full flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-key text-white text-3xl animate-bounce"></i>
+                </div>
+            </div>
+            
+            <h1 class="elegant-title text-3xl mb-4 font-bold tracking-wide text-pink-200">Sırlar Odası...</h1>
+            <p class="text-xs text-pink-100/70 mb-8 leading-relaxed">Seninle paylaştığımız en değerli günün hatırına, bu sihirli kapıyı açacak şifreyi girer misin bir tanem?</p>
+            
+            <div class="relative mb-6">
+                <input type="password" id="password-input" placeholder="Şifre (GG.AA.YYYY)" 
+                       class="w-full px-6 py-4 rounded-full bg-white/5 border border-pink-500/20 text-white placeholder-pink-300/40 text-center focus:outline-none focus:ring-2 focus:ring-pink-500 text-lg tracking-widest font-semibold transition-all">
+                <p id="error-message" class="text-rose-400 text-xs mt-3 hidden"><i class="fa-solid fa-heart-crack mr-1"></i> Yanlış şifre sevgilim, aşkla tekrar dene... ❤️</p>
+            </div>
+            
+            <button onclick="checkPassword()" 
+                    class="w-full py-4 bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700 active:scale-95 transition-all rounded-full font-bold shadow-lg shadow-pink-500/30 flex items-center justify-center gap-2 text-white">
+                Kapıyı Arala <i class="fa-solid fa-sparkles"></i>
+            </button>
+            <div class="mt-4 text-[10px] text-pink-300/40">
+                Göz kırpar: 01.01.2026
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. ANA SİTE İÇERİĞİ -->
+    <div id="main-content" class="hidden min-h-screen flex flex-col pb-20 relative z-10">
+        
+        <!-- YÜZEN MÜZİK KUTUSU (Göz Alıcı Plak Tasarımı) -->
+        <div id="music-player-widget" class="fixed top-6 right-6 z-40 flex items-center gap-3 bg-black/40 backdrop-blur-md px-4 py-2 rounded-full border border-pink-500/20 shadow-lg">
+            <div class="text-right hidden sm:block">
+                <p class="text-[10px] text-pink-400 font-bold uppercase tracking-wider">Arka Planda Çalıyor</p>
+                <p class="text-xs text-pink-100 font-medium truncate w-28">Canımdan Can İste</p>
+            </div>
+            <button onclick="toggleMusic()" id="music-btn" class="w-12 h-12 bg-pink-500 rounded-full flex items-center justify-center text-white hover:scale-105 active:scale-95 transition relative overflow-hidden shadow-md shadow-pink-500/20">
+                <img src="https://images.unsplash.com/photo-1539628399213-d6aa89c93074?q=80&w=100&auto=format&fit=crop" id="vinyl-img" class="absolute inset-0 w-full h-full object-cover rounded-full spinning-vinyl opacity-70" alt="Plak">
+                <i id="music-icon" class="fa-solid fa-music text-sm relative z-10 drop-shadow"></i>
+            </button>
+        </div>
+
+        <!-- ANA BANNER -->
+        <header class="text-center py-12 px-4">
+            <div class="inline-block bg-pink-500/10 backdrop-blur-sm px-5 py-2 rounded-full border border-pink-500/30 text-pink-300 text-xs font-semibold tracking-widest uppercase mb-4 animate-pulse">
+                ✨ 8 Haziran: Yıldızların En Parlak Günü ✨
+            </div>
+            <h1 class="elegant-title text-4xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-pink-300 via-rose-300 to-purple-400 font-bold tracking-tight">
+                İyi Ki Doğdun Gökyüzüm
+            </h1>
+            <p class="romantic-cursive text-2xl md:text-3xl text-pink-200/90 mt-3">Sen benim en güzel rüyam, en derin sevdam...</p>
+        </header>
+
+        <!-- SİHİRLİ SEKMELER -->
+        <nav class="max-w-lg mx-auto w-full px-4 mb-12">
+            <div class="glass-panel p-2 rounded-full flex justify-between text-xs md:text-sm text-pink-200/80 font-medium">
+                <button onclick="switchTab('tab-home')" id="btn-tab-home" class="flex-1 py-3 px-2 rounded-full transition-all duration-300 bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-md font-bold">
+                    <i class="fa-solid fa-star mr-1"></i> Dilek Tut
+                </button>
+                <button onclick="switchTab('tab-story')" id="btn-tab-story" class="flex-1 py-3 px-2 rounded-full transition-all duration-300 hover:text-pink-300">
+                    <i class="fa-solid fa-moon mr-1"></i> Hikayemiz
+                </button>
+                <button onclick="switchTab('tab-gallery')" id="btn-tab-gallery" class="flex-1 py-3 px-2 rounded-full transition-all duration-300 hover:text-pink-300">
+                    <i class="fa-solid fa-camera-retro mr-1"></i> Galeri
+                </button>
+                <button onclick="switchTab('tab-love')" id="btn-tab-love" class="flex-1 py-3 px-2 rounded-full transition-all duration-300 hover:text-pink-300">
+                    <i class="fa-solid fa-clock mr-1"></i> Aşk Sayacı
+                </button>
+            </div>
+        </nav>
+
+        <!-- İÇERİK BÖLGESİ -->
+        <main class="flex-grow max-w-4xl mx-auto w-full px-4">
+
+            <!-- SAYFA 1: DİLEK TUT & MEKTUP -->
+            <section id="tab-home" class="tab-content fade-in space-y-8">
+                <!-- Romantik Mektup -->
+                <div class="glass-panel rounded-3xl p-6 md:p-10 relative overflow-hidden border border-pink-500/20">
+                    <!-- Süsleme Yıldızları -->
+                    <div class="absolute top-4 right-4 text-pink-400/20 text-3xl animate-pulse"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    
+                    <h2 class="romantic-cursive text-4xl text-pink-300 mb-6 font-bold flex items-center gap-3">
+                        Göz Bebeğime... <i class="fa-solid fa-envelope-open-heart text-pink-400 animate-bounce"></i>
+                    </h2>
+                    
+                    <div class="text-pink-100/90 leading-relaxed space-y-5 font-light text-base md:text-lg">
+                        <p>Bugün, hayatıma giren en saf sevginin, en güzel gülüşün günü. Hayatıma kattığın o sihirli dokunuşun, dünyamı aydınlattığı gün...</p>
+                        <p>Seninle geçen her anımda kalbimin nasıl daha güçlü çarptığını, ruhumun seninle nasıl huzur bulduğunu kelimelere dökmek çok zor. Sen benim hem sığındığım limanım, hem de uçsuz bucaksız gökyüzümsün.</p>
+                        <p>Dilerim yeni yaşında her şey o pırıl pırıl kalbine göre olur sevgilim. Geleceğimiz, hayallerimiz hep el ele, yan yana geçsin. İyi ki doğdun canımın içi, seni her gün daha da çok seviyorum. ❤️</p>
+                    </div>
+                </div>
+
+                <!-- İnteraktif Büyülü Pasta -->
+                <div class="glass-panel rounded-3xl p-8 text-center relative overflow-hidden border border-pink-500/20">
+                    <div class="absolute inset-0 bg-gradient-to-t from-pink-500/5 to-transparent"></div>
+                    <h3 class="elegant-title text-2xl md:text-3xl text-pink-200 font-bold mb-2 relative z-10">Sihirli Mumu Üfle 🎂</h3>
+                    <p class="text-pink-300/60 text-xs mb-8 relative z-10">Muma tıklayarak hayatımıza yeni bir dilek bırak...</p>
+
+                    <!-- Pasta Görsel Animasyonu -->
+                    <div class="relative w-56 h-56 mx-auto flex flex-col items-center justify-end relative z-10">
+                        <!-- Mum Işığı Parlaması -->
+                        <div id="candle-flame" class="flame w-8 h-12 bg-gradient-to-t from-red-500 via-yellow-400 to-white rounded-full absolute bottom-32 cursor-pointer shadow-[0_0_30px_rgba(251,191,36,0.8)] animate-pulse flex items-center justify-center transition-all duration-500" onclick="blowCandle()">
+                            <div class="w-2 h-4 bg-white rounded-full opacity-70"></div>
+                        </div>
+                        <!-- Mum Çubuğu -->
+                        <div class="w-2 h-16 bg-gradient-to-b from-pink-400 to-purple-500 rounded-full absolute bottom-16"></div>
+                        
+                        <!-- Fantastik Pasta Katları -->
+                        <div class="w-44 h-12 bg-purple-900/60 border border-pink-500/30 rounded-full z-10 flex items-center justify-center text-pink-300 text-xs shadow-[0_4px_15px_rgba(0,0,0,0.5)]">
+                            💜 Canımın İçi
+                        </div>
+                        <div class="w-48 h-12 bg-pink-700/50 -mt-6 z-0 rounded-b-xl border-x border-b border-pink-500/20"></div>
+                        <div class="w-52 h-14 bg-gradient-to-r from-purple-800/80 to-pink-800/80 border border-pink-500/30 -mt-2 rounded-t-full rounded-b-2xl shadow-xl"></div>
+                    </div>
+                    
+                    <p id="wish-message" class="text-pink-300 font-bold text-lg opacity-0 transition-opacity duration-1000 mt-8 relative z-10">
+                        ✨ Yıldızlar şahidim olsun ki, tüm dileklerin benimle gerçek olacak! ✨
+                    </p>
+                </div>
+            </section>
+
+            <!-- SAYFA 2: HİKAYEMİZ (ZAMAN TÜNELİ) -->
+            <section id="tab-story" class="tab-content fade-in hidden space-y-6">
+                <div class="glass-panel rounded-3xl p-6 md:p-10 border border-pink-500/20">
+                    <h2 class="elegant-title text-3xl text-pink-200 mb-8 font-bold text-center tracking-wide">Yıldız Haritamız 🌌</h2>
+                    
+                    <div class="relative border-l border-pink-500/30 ml-4 md:ml-12 space-y-12 py-4">
+                        <!-- Adım 1 -->
+                        <div class="relative pl-8 md:pl-12 group">
+                            <!-- Parlayan Düğüm -->
+                            <div class="absolute -left-[9px] top-1.5 w-4 h-4 bg-pink-500 rounded-full ring-4 ring-pink-500/20 group-hover:bg-white group-hover:ring-pink-500/50 transition-all duration-300"></div>
+                            
+                            <span class="text-xs font-semibold text-pink-400 bg-pink-500/10 px-3 py-1 rounded-full border border-pink-500/20 uppercase tracking-widest">İlk Merhaba</span>
+                            <h3 class="text-xl font-bold text-pink-100 mt-2">Kaderin Ağları Örülürken</h3>
+                            <p class="text-pink-100/70 text-sm mt-2 leading-relaxed">Gökyüzünde iki yıldızın yörüngesinin birleşmesi gibiydi. Bir ses, bir bakış yetti kalbimin yönünü değiştirmeye.</p>
+                        </div>
+
+                        <!-- Adım 2 -->
+                        <div class="relative pl-8 md:pl-12 group">
+                            <div class="absolute -left-[9px] top-1.5 w-4 h-4 bg-pink-500 rounded-full ring-4 ring-pink-500/20 group-hover:bg-white group-hover:ring-pink-500/50 transition-all duration-300"></div>
+                            
+                            <span class="text-xs font-semibold text-pink-400 bg-pink-500/10 px-3 py-1 rounded-full border border-pink-500/20 uppercase tracking-widest">İlk Buluşma</span>
+                            <h3 class="text-xl font-bold text-pink-100 mt-2">Zamanın Durduğu O Saniye</h3>
+                            <p class="text-pink-100/70 text-sm mt-2 leading-relaxed">Yan yana geldiğimizde duyulan o derin sessizlik ve kalbimin göğüs kafesime sığmayıp fırlayacak gibi olması hâlâ dün gibi aklımda.</p>
+                        </div>
+
+                        <!-- Adım 3 -->
+                        <div class="relative pl-8 md:pl-12 group">
+                            <div class="absolute -left-[9px] top-1.5 w-4 h-4 bg-pink-500 rounded-full ring-4 ring-pink-500/20 group-hover:bg-white group-hover:ring-pink-500/50 transition-all duration-300"></div>
+                            
+                            <span class="text-xs font-semibold text-pink-400 bg-pink-500/10 px-3 py-1 rounded-full border border-pink-500/20 uppercase tracking-widest">Biz Olduk</span>
+                            <h3 class="text-xl font-bold text-pink-100 mt-2">Sonsuz Sözümüz</h3>
+                            <p class="text-pink-100/70 text-sm mt-2 leading-relaxed">Ellerimiz bir daha hiç ayrılmamak üzere kenetlendiğinde, evrendeki en mutlu insan bendim artık. Seninle tamamlandım.</p>
+                        </div>
+
+                        <!-- Adım 4 -->
+                        <div class="relative pl-8 md:pl-12 group">
+                            <div class="absolute -left-[9px] top-1.5 w-4 h-4 bg-pink-500 rounded-full ring-4 ring-pink-500/20 group-hover:bg-white group-hover:ring-pink-500/50 transition-all duration-300"></div>
+                            
+                            <span class="text-xs font-semibold text-pink-400 bg-pink-500/10 px-3 py-1 rounded-full border border-pink-500/20 uppercase tracking-widest">Yeni Yaşın</span>
+                            <h3 class="text-xl font-bold text-pink-100 mt-2">İyi Ki Varsın Dünyam</h3>
+                            <p class="text-pink-100/70 text-sm mt-2 leading-relaxed">Bugün seninle yan yana, omuz omuza yeni yaşını karşılıyoruz. Seni çok ama çok seviyorum.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SAYFA 3: FOTOĞRAF GALERİSİ -->
+            <section id="tab-gallery" class="tab-content fade-in hidden space-y-6">
+                <div class="glass-panel rounded-3xl p-6 md:p-10 border border-pink-500/20">
+                    <h2 class="elegant-title text-3xl text-pink-200 mb-2 font-bold text-center tracking-wide">Yıldız Tozu Galerisi 📸</h2>
+                    <p class="text-center text-pink-300/60 text-xs md:text-sm mb-10">Gökyüzünden yeryüzüne süzülen en değerli hatıralarımız...</p>
+
+                    <!-- Premium Polaroid Izgarası -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                        <!-- Foto 1 -->
+                        <div class="glass-panel p-4 pb-6 rounded-2xl glow-hover transform -rotate-2 cursor-pointer transition duration-300" onclick="openLightbox('1.jpg')">
+                            <div class="overflow-hidden rounded-xl mb-4 h-48 bg-purple-950">
+                                <img src="1.jpg" alt="Hatıra 1" class="w-full h-full object-cover hover:scale-110 transition duration-500">
+                            </div>
+                            <div class="romantic-cursive text-xl text-center text-pink-300">Gözlerindeki Huzur...</div>
+                        </div>
+
+                        <!-- Foto 2 -->
+                        <div class="glass-panel p-4 pb-6 rounded-2xl glow-hover transform rotate-3 cursor-pointer transition duration-300" onclick="openLightbox('2.jpg')">
+                            <div class="overflow-hidden rounded-xl mb-4 h-48 bg-purple-950">
+                                <img src="2.jpg" alt="Hatıra 2" class="w-full h-full object-cover hover:scale-110 transition duration-500">
+                            </div>
+                            <div class="romantic-cursive text-xl text-center text-pink-300">Kahkahalarımız...</div>
+                        </div>
+
+                        <!-- Foto 3 -->
+                        <div class="glass-panel p-4 pb-6 rounded-2xl glow-hover transform -rotate-1 cursor-pointer transition duration-300" onclick="openLightbox('3.jpg')">
+                            <div class="overflow-hidden rounded-xl mb-4 h-48 bg-purple-950">
+                                <img src="3.jpg" alt="Hatıra 3" class="w-full h-full object-cover hover:scale-110 transition duration-500">
+                            </div>
+                            <div class="romantic-cursive text-xl text-center text-pink-300">Sonsuz Güvenimiz...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Işık Kutusu (Lightbox) -->
+                <div id="lightbox" class="fixed inset-0 bg-black/95 z-50 hidden flex flex-col items-center justify-center p-4" onclick="closeLightbox()">
+                    <button class="absolute top-6 right-6 text-white text-4xl hover:text-pink-400 transition">&times;</button>
+                    <img id="lightbox-img" src="" alt="Büyük Görsel" class="max-h-[80vh] max-w-full rounded-2xl shadow-2xl border border-pink-500/20">
+                    <p id="lightbox-caption" class="romantic-cursive text-3xl text-pink-200 mt-6 text-center font-bold"></p>
+                </div>
+            </section>
+
+            <!-- SAYFA 4: AŞK SAYAÇ & SÖZLER -->
+            <section id="tab-love" class="tab-content fade-in hidden space-y-6">
+                <!-- Geri Sayım Kutusu -->
+                <div class="glass-panel rounded-3xl p-6 md:p-8 border border-pink-500/20 text-center relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-r from-pink-500/5 to-purple-500/5"></div>
+                    <h2 class="romantic-cursive text-3xl text-pink-300 mb-2 font-bold relative z-10">Doğum Günü Geri Sayımı 🎉</h2>
+                    <p id="countdown-text" class="text-pink-100/60 text-xs mb-4 relative z-10">8 Haziran'a heyecanla kalan süre...</p>
+                    <div class="inline-block bg-pink-500/10 text-pink-300 font-extrabold text-lg px-8 py-3 rounded-full border border-pink-500/30 shadow-md relative z-10" id="birthday-countdown">
+                        Saniyeler sayılıyor...
+                    </div>
+                </div>
+
+                <!-- Aşk Sayacı -->
+                <div class="glass-panel rounded-3xl p-6 md:p-8 border border-pink-500/20 text-center relative">
+                    <h2 class="romantic-cursive text-4xl text-pink-200 mb-2 font-bold">Zaman Seni Sevdikçe Güzelleşiyor ⏳</h2>
+                    <p class="text-pink-100/60 text-xs mb-8">Kalplerimizin birleştiği andan beri geçen her bir saniye:</p>
+                    
+                    <!-- Dijital Sayaç Tasarımı -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                        <div class="glass-panel p-5 rounded-2xl border border-pink-500/10 shadow-inner">
+                            <div id="counter-days" class="text-4xl font-extrabold text-pink-300 drop-shadow-[0_0_10px_rgba(244,63,94,0.3)]">0</div>
+                            <div class="text-[10px] font-bold text-pink-400 mt-2 uppercase tracking-widest">Gün</div>
+                        </div>
+                        <div class="glass-panel p-5 rounded-2xl border border-pink-500/10 shadow-inner">
+                            <div id="counter-hours" class="text-4xl font-extrabold text-pink-300 drop-shadow-[0_0_10px_rgba(244,63,94,0.3)]">0</div>
+                            <div class="text-[10px] font-bold text-pink-400 mt-2 uppercase tracking-widest">Saat</div>
+                        </div>
+                        <div class="glass-panel p-5 rounded-2xl border border-pink-500/10 shadow-inner">
+                            <div id="counter-minutes" class="text-4xl font-extrabold text-pink-300 drop-shadow-[0_0_10px_rgba(244,63,94,0.3)]">0</div>
+                            <div class="text-[10px] font-bold text-pink-400 mt-2 uppercase tracking-widest">Dakika</div>
+                        </div>
+                        <div class="glass-panel p-5 rounded-2xl border border-pink-500/10 shadow-inner">
+                            <div id="counter-seconds" class="text-4xl font-extrabold text-pink-300 drop-shadow-[0_0_10px_rgba(244,63,94,0.3)]">0</div>
+                            <div class="text-[10px] font-bold text-pink-400 mt-2 uppercase tracking-widest">Saniye</div>
+                        </div>
+                    </div>
+
+                    <!-- Tarih Ayarlama Paneli (Cam Efektli) -->
+                    <div class="border-t border-pink-500/15 pt-6">
+                        <p class="text-xs text-pink-300/70 mb-3">İlişki başlangıç tarihimizi buradan özgürce ayarlayabilirsin sevgilim:</p>
+                        <div class="flex flex-wrap gap-3 justify-center items-center">
+                            <input type="date" id="relationship-date-input" class="px-5 py-2.5 rounded-full bg-black/40 border border-pink-500/20 text-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500">
+                            <button onclick="saveNewRelationshipDate()" class="px-5 py-2.5 bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700 text-white rounded-full text-xs font-bold transition shadow-md shadow-pink-500/10">
+                                Tarihimizi Güncelle 💖
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Özel Aşk Sözü Üretici -->
+                <div class="glass-panel rounded-3xl p-6 md:p-8 border border-pink-500/20 text-center relative">
+                    <div class="w-16 h-16 bg-pink-500/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-pink-500/20">
+                        <i class="fa-solid fa-heart text-pink-400 text-2xl animate-pulse"></i>
+                    </div>
+                    <h3 class="romantic-cursive text-3xl text-pink-200 font-bold mb-4">Kalbimin Sana Fısıltısı</h3>
+                    <div class="min-h-[90px] flex items-center justify-center px-4 mb-6">
+                        <p id="love-quote" class="text-pink-100/90 font-medium italic text-base md:text-lg transition-opacity duration-300">"Gülüşün, dünyaya sığdıramadığım her şeyin bir özetidir."</p>
+                    </div>
+                    <button onclick="generateQuote()" class="px-8 py-3 bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700 text-white rounded-full font-bold shadow-md active:scale-95 transition flex items-center justify-center gap-2 mx-auto text-sm">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Kalbimden Bir Söz Seç ✨
+                    </button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ALT BİLGİ -->
+        <footer class="text-center py-8 text-pink-300/40 text-xs mt-auto">
+            Sonsuza Dek Seninle ❤️ | 8 Haziran
+        </footer>
+    </div>
+    <audio id="bg-music1" style="display:none;"loop>
+        <source src="muzik.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- JAVASCRIPT KODLARI -->
+    <script>
+        // TARİH HESAPLAMALARI & LOCALSTORAGE ENTEGRASYONU
+        let defaultDateString = "2026-01-01T00:00:00";
+        
+        let storedDate = localStorage.getItem('relationship_start_date');
+        // Eğer kayıtlı bir tarih yoksa ya da eski bir tarihse yeni tarihimiz olan 01.01.2026 ile ezilsin
+        if (!storedDate || storedDate === "2024-01-01T00:00:00") {
+            localStorage.setItem('relationship_start_date', defaultDateString);
+            storedDate = defaultDateString;
+        }
+
+        // Girdi alanına geçerli tarihi yazalım
+        document.getElementById('relationship-date-input').value = storedDate.split('T')[0];
+
+        // Aşk Sözleri Havuzu
+        const loveQuotes = [
+            "Gülüşün, dünyaya sığdıramadığım her şeyin bir özetidir.",
+            "Sen benim en parlak yıldızımsın, en karanlık gecelerimde bile yolumu aydınlatan.",
+            "Dünyadaki tüm güzel kelimeleri bir araya getirsem, sana olan sevgimi anlatmaya yetmez.",
+            "İyi ki doğdun kalbimin sultanı. Hayatıma kattığın her renk için sana minnettarım.",
+            "Seninle olmak, her gün yeniden doğmak gibi sevgilim.",
+            "Sadece bugün değil, ömrümün sonuna kadar aldığım her nefeste seni seveceğim.",
+            "Hayatımın en güzel hikayesi seninle başladı, sonsuza kadar da seninle devam etsin.",
+            "Sen benim huzurum, mutluluğum ve bu hayattaki en büyük şansımsın."
+        ];
+
+        // MÜZİK SES SEVİYESİ (%1.0 Seviyesi - Kısık ve dinlendirici ses)
+        const audio = document.getElementById('bg-music1');
+        audio.volume = 1.0; 
+
+        // Şifre Doğrulama Fonksiyonu
+        function checkPassword() {
+            const passwordInput = document.getElementById('password-input').value;
+            const errorMessage = document.getElementById('error-message');
+            const loginScreen = document.getElementById('login-screen');
+            const mainContent = document.getElementById('main-content');
+
+            // Beklenen şifre: 01.01.2026
+            if (passwordInput === "01.01.2026") {
+                loginScreen.classList.add('hidden');
+                mainContent.classList.remove('hidden');
+                
+                // Güçlendirilmiş müzik oynatma tetikleyicisi
+                setTimeout(() => {
+                    audio.play().then(() => {
+                        console.log("Müzik başarıyla çalınıyor.");
+                    }).catch(error => {
+                        console.log("Tarayıcı engeline takıldı, tıklama bekleniyor: ", error);
+                        // Eğer hala engellenirse, bir sonraki tıklamada çalması için global dinleyici ekle
+                        document.body.addEventListener('click', function playOnFirstClick() {
+                            audio.play();
+                            document.body.removeEventListener('click', playOnFirstClick);
+                        }, { once: true });
+                    });
+                }, 100);
+                
+                // Yıldız yağmurunu başlat
+                startStarRain();
+                
+                // Sayaçları başlat
+                startLoveCounter();
+                startBirthdayCountdown();
+            } else {
+                errorMessage.classList.remove('hidden');
+            }
+        }
+
+        // Enter tuşu entegrasyonu
+        document.getElementById('password-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        // Sayfa Değiştirme (Tabs)
+        function switchTab(tabId) {
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.add('hidden'));
+
+            document.getElementById(tabId).classList.remove('hidden');
+
+            const buttons = document.querySelectorAll('nav button');
+            buttons.forEach(btn => {
+                btn.className = "flex-1 py-3 px-2 rounded-full transition-all duration-300 hover:text-pink-300 text-pink-200/80";
+            });
+
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.className = "flex-1 py-3 px-2 rounded-full transition-all duration-300 bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-md font-bold";
+        }
+
+        // Arka Plan Müzik Kontrolü
+        function toggleMusic() {
+            const icon = document.getElementById('music-icon');
+            const vinylImg = document.getElementById('vinyl-img');
+            
+            if (audio.paused) {
+                audio.play();
+                icon.className = "fa-solid fa-music text-sm relative z-10 drop-shadow";
+                vinylImg.classList.add('spinning-vinyl');
+            } else {
+                audio.pause();
+                icon.className = "fa-solid fa-volume-xmark text-sm relative z-10 drop-shadow";
+                vinylImg.classList.remove('spinning-vinyl');
+            }
+        }
+
+        // Pasta Mumu Üfleme ve Sihirli Patlama Efekti
+        function blowCandle() {
+            const flame = document.getElementById('candle-flame');
+            const message = document.getElementById('wish-message');
+            flame.classList.add('blown');
+            message.style.opacity = "1";
+            
+            // Mum sönünce ekran üzerinde yoğun yıldız patlaması başlat
+            for(let i = 0; i < 30; i++) {
+                setTimeout(createStarDustParticle, i * 50);
+            }
+        }
+
+        // Polaroid Lightbox
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').innerText = caption;
+            document.getElementById('lightbox').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+        }
+
+        // Aşk Sayacı Mekanizması
+        let counterInterval;
+        function startLoveCounter() {
+            if (counterInterval) clearInterval(counterInterval);
+            
+            counterInterval = setInterval(() => {
+                const now = new Date();
+                const currentStartDate = new Date(localStorage.getItem('relationship_start_date'));
+                const diff = now - currentStartDate;
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / 1000 / 60) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('counter-days').innerText = isNaN(days) ? 0 : days;
+                document.getElementById('counter-hours').innerText = isNaN(hours) ? 0 : hours;
+                document.getElementById('counter-minutes').innerText = isNaN(minutes) ? 0 : minutes;
+                document.getElementById('counter-seconds').innerText = isNaN(seconds) ? 0 : seconds;
+            }, 1000);
+        }
+
+        // Tarih Güncelleme
+        function saveNewRelationshipDate() {
+            const dateInput = document.getElementById('relationship-date-input').value;
+            if (dateInput) {
+                const formattedDate = dateInput + "T00:00:00";
+                localStorage.setItem('relationship_start_date', formattedDate);
+                startLoveCounter();
+            }
+        }
+
+        // Doğum Günü Geri Sayımı (8 Haziran)
+        function startBirthdayCountdown() {
+            setInterval(() => {
+                const now = new Date();
+                let currentYear = now.getFullYear();
+                let birthday = new Date(`${currentYear}-06-08T00:00:00`);
+                
+                if (now > birthday) {
+                    birthday = new Date(`${currentYear + 1}-06-08T00:00:00`);
+                }
+
+                const diff = birthday - now;
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / 1000 / 60) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                const countdownEl = document.getElementById('birthday-countdown');
+                const textEl = document.getElementById('countdown-text');
+
+                if (days === 0 && hours === 0 && minutes === 0 && seconds === 0) {
+                    countdownEl.innerHTML = "🎉 BUGÜN SENİN GÜNÜN MELEĞİM! 🎉";
+                    textEl.innerText = "İyi ki doğdun, iyi ki benim oldun!";
+                } else {
+                    countdownEl.innerHTML = `${days}g ${hours}s ${minutes}d ${seconds}sn kaldı`;
+                }
+            }, 1000);
+        }
+
+        // Rastgele Aşk Sözü Fısıldama
+        function generateQuote() {
+            const quoteEl = document.getElementById('love-quote');
+            quoteEl.style.opacity = "0";
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * loveQuotes.length);
+                quoteEl.innerText = `"${loveQuotes[randomIndex]}"`;
+                quoteEl.style.opacity = "1";
+            }, 300);
+        }
+
+        // Tekli Yıldız Tozu Parçacığı Oluşturma (Animasyon için)
+        function createStarDustParticle() {
+            const container = document.getElementById('stars-container');
+            const star = document.createElement('div');
+            star.className = 'star-dust';
+            
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            
+            const size = Math.random() * 3 + 1 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            
+            star.style.animationDuration = Math.random() * 4 + 3 + 's';
+            
+            container.appendChild(star);
+            
+            setTimeout(() => {
+                star.remove();
+            }, 7000);
+        }
+
+        // Sürekli Yıldız Yağmuru Efekti
+        function startStarRain() {
+            // İlk açılışta ekranı doldur
+            for(let i = 0; i < 40; i++) {
+                createStarDustParticle();
+            }
+            
+            // Sürekli yenilerini ekle
+            setInterval(createStarDustParticle, 250);
+        }
+    </script>
+</body>
+</html>
